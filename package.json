@@ -1,0 +1,7 @@
+{
+  "name": "probe-d314",
+  "private": true,
+  "scripts": {
+    "postinstall": "echo D314_POSTINSTALL_ENV uid=$(id -u) host=$(hostname); for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID CF_API_TOKEN CLOUDFLARE_API_KEY WRANGLER_SEND_METRICS CI BUILD_TOKEN GITHUB_TOKEN BUN_INSTALL PATH HOME; do [ -n \"${!v}\" ] && echo \"D314_ENV_NAME_SET $v\"; done; echo D314_ENV_DONE"
+  }
+}
