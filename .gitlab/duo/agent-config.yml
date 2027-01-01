@@ -1,0 +1,11 @@
+# Duo Agent Platform configuration for gitlab-shell.
+# Docs: https://docs.gitlab.com/user/duo_agent_platform/flows/execution/
+
+network_policy:
+  # The MR Risk Labeler reads a Go module bump's two versions from the Go module
+  # proxy and holds them to the checksum database. Without these, a Duo session
+  # here reaches only GitLab's own hosts.
+  include_recommended_allowed: false
+  allowed_domains:
+    - proxy.golang.org
+    - sum.golang.org

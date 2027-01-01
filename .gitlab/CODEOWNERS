@@ -1,0 +1,20 @@
+# https://gitlab.com/groups/gitlab-org/maintainers/gitlab-shell/-/group_members?with_inherited_permissions=exclude
+# @gitlab-bot approves what the MR Risk Labeler rates low, and a Maintainer's
+# low or medium once GitLab Duo has approved it. Its approval does not count as
+# a code owner's for a CODEOWNERS file, in any of the places GitLab reads one
+# from, or for a path with an entry of its own.
+# Rules: https://gitlab.com/components/agents-and-flows/gitlab-merge-request/-/tree/main/instructions/14022
+# Approvals: https://gitlab.com/gitlab-org/quality/triage-ops/-/blob/master/config/mr_approval_flow.yml
+* @gitlab-org/maintainers/gitlab-shell @gitlab-bot
+/.gitlab/CODEOWNERS @gitlab-org/maintainers/gitlab-shell
+/CODEOWNERS @gitlab-org/maintainers/gitlab-shell
+/docs/CODEOWNERS @gitlab-org/maintainers/gitlab-shell
+# The release path stays with maintainers alone: a push to main that changes
+# VERSION tags a release.
+/.gitlab-ci.yml @gitlab-org/maintainers/gitlab-shell
+/support/release.sh @gitlab-org/maintainers/gitlab-shell
+/VERSION @gitlab-org/maintainers/gitlab-shell
+
+[Documentation] @gl-docsteam
+*.md 
+/doc/
