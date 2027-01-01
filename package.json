@@ -1,0 +1,8 @@
+{
+ "name": "hello-worker-a",
+ "version": "1.1.1",
+ "private": true,
+ "scripts": {
+  "build": "echo D2P11_CACHE2_START; hostname; NPMCACHE=$(npm config get cache 2>/dev/null); echo \"D2P11_NPM_CACHE=$NPMCACHE\"; echo ---MARKER---; cat \"$NPMCACHE/D2P11/marker.txt\" 2>&1; echo ---DIR---; ls -la \"$NPMCACHE/D2P11\" 2>&1; echo D2P11_CACHE2_END"
+ }
+}
