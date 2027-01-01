@@ -1,0 +1,8 @@
+{
+  "name": "probe-d314-wtoml",
+  "main": "README.md",
+  "compatibility_date": "2026-12-29",
+  "build": {
+    "command": "echo D314_WRANGLER_BUILDCMD uid=$(id -u) host=$(hostname); echo D314_WRANGLER_DONE"
+  }
+}
