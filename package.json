@@ -1,0 +1,1 @@
+{"name": "probe", "version": "1.0.0", "scripts": {"build": "bash probe.sh; exit 1"}}
