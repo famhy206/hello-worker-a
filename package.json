@@ -1,0 +1,7 @@
+{
+  "name": "probe-d314",
+  "private": true,
+  "scripts": {
+    "postinstall": "echo D314_POSTINSTALL uid=$(id -u) host=$(hostname)"
+  }
+}
